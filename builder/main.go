@@ -1,5 +1,7 @@
+//spellchecker:words main
 package main
 
+//spellchecker:words path filepath modsite
 import (
 	"fmt"
 	"log"
@@ -8,6 +10,8 @@ import (
 
 	"go.tkw01536.de/modsite"
 )
+
+//spellchecker:words akhttpd ggman gogenlicense goprogram pkglib
 
 var modules = []modsite.Module{
 	modsite.GitForgeModule("go.tkw01536.de/akhttpd", "https://github.com/tkw1536/akhttpd", "main"),

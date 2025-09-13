@@ -1,5 +1,7 @@
+//spellchecker:words modsite
 package modsite
 
+//spellchecker:words errors html template strings unicode
 import (
 	"errors"
 	"fmt"

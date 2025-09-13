@@ -1,6 +1,9 @@
+//spellchecker:words modsite
 package modsite
 
+//spellchecker:words bytes html template path filepath strings embed
 import (
+	"bytes"
 	"fmt"
 	"html/template"
 	"io"
@@ -20,13 +23,18 @@ type siteTemplateContext struct {
 	Footer template.HTML
 }
 
-// RenderSite renders the site template for the given writer and footer
-func (mod Module) RenderSite(footer template.HTML, w io.Writer) error {
+// RenderSite renders the site template for the given footer.
+// output is written to w.
+// buf is used as an intermediate buffer and should be empty.
+func (mod Module) RenderSite(footer template.HTML, w io.Writer, buf *bytes.Buffer) error {
 	if err := mod.ValidateGoImport(); err != nil {
 		return fmt.Errorf("site does not have a valid go import: %w", err)
 	}
-	if err := siteModuleTemplate.Execute(w, siteTemplateContext{Module: mod, Footer: footer}); err != nil {
+	if err := siteModuleTemplate.Execute(buf, siteTemplateContext{Module: mod, Footer: footer}); err != nil {
 		return fmt.Errorf("error importing template: %w", err)
+	}
+	if err := m.Minify("text/html", w, buf); err != nil {
+		return fmt.Errorf("error minifying html: %w", err)
 	}
 	return nil
 }
@@ -55,6 +63,7 @@ func BuildSite(url string, indexContent template.HTML, footerContent template.HT
 	urls := make(map[string]string, len(files))
 
 	var builder strings.Builder
+	var buffer bytes.Buffer
 	for _, mod := range modules {
 		dest, ok := getModuleHTMLPath(mod, url)
 		if !ok {
@@ -67,7 +76,7 @@ func BuildSite(url string, indexContent template.HTML, footerContent template.HT
 		}
 
 		builder.Reset()
-		if err := mod.RenderSite(footerContent, &builder); err != nil {
+		if err := mod.RenderSite(footerContent, &builder, &buffer); err != nil {
 			return nil, fmt.Errorf("failed to render html for %q: %w", mod.ImportPath, err)
 		}
 

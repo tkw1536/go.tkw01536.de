@@ -1,6 +1,10 @@
+//spellchecker:words modsite
 package modsite
 
+//spellchecker:words strings
 import "strings"
+
+//spellchecker:words reflike
 
 // GitForgeModule returns a new [Module] using templates for a common git forge.
 //
