@@ -76,6 +76,7 @@ func BuildSite(url string, indexContent template.HTML, footerContent template.HT
 		}
 
 		builder.Reset()
+		buffer.Reset()
 		if err := mod.RenderSite(footerContent, &builder, &buffer); err != nil {
 			return nil, fmt.Errorf("failed to render html for %q: %w", mod.ImportPath, err)
 		}
