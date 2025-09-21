@@ -21,6 +21,7 @@ var modules = []modsite.Module{
 	modsite.GitForgeModule("go.tkw01536.de/goprogram", "https://github.com/tkw1536/goprogram", "main"),
 	modsite.GitForgeModule("go.tkw01536.de/modsite", "https://github.com/tkw1536/go.tkw01536.de", "main"),
 	modsite.GitForgeModule("go.tkw01536.de/pkglib", "https://github.com/tkw1536/pkglib", "main"),
+	modsite.GitForgeModule("go.tkw01536.de/blog", "https://github.com/tkw1536/blog.guys.wtf", "main"),
 }
 
 const (
